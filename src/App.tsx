@@ -75,6 +75,11 @@ function App() {
             placeholder="Digite uma tarefa..."
             value={newTodo}
             onChange={(e) => setNewTodo(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && newTodo.trim() !== "") {
+                adicionarTarefa();
+              }
+            }}
           />
           <button onClick={adicionarTarefa}>Adicionar Tarefa</button>
         </div>
